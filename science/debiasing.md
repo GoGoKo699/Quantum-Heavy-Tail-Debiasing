@@ -5,7 +5,7 @@
 Let $X$ be a finite-valued random vector in $\mathbb R^d$ with mean $\mu=\mathbb E X$ and suppose
 
 ```math
-\mathbb E\|X-\mu\|_2^p\le\sigma^p,\qquad 1<p\le2.
+\mathbb E\|X-\mu\|_2^p\le\sigma^p,\qquad 1\lt p\le2.
 ```
 
 The parameters $d\ge1$, $p$, $\sigma\gt 0$ and $0\lt \varepsilon\lt \sigma$ are known, but the law of $X$ and its mean are unknown. Use the [sampling-oracle model](bounded-error-input.md#access-model), with the reusable unitary
@@ -25,12 +25,16 @@ b=\frac{p}{2(p-1)},\quad
 a=\frac{3p-4}{4(p-1)},
 ```
 
+For $1\lt p\le4/3$, the rate is
+
 ```math
-F_p(d,t)=
-\begin{cases}
-t^b,&1<p\le4/3,\\
-\min\{d^a t^b,t^2\},&4/3<p\le2.
-\end{cases}
+F_p(d,t)=t^b.
+```
+
+For $4/3\lt p\le2$, the rate is
+
+```math
+F_p(d,t)=\min(d^a t^b,t^2).
 ```
 
 **Theorem 1 (exact unbiased estimation).** There is an all-trial estimator $\widehat\mu$ with
@@ -53,7 +57,7 @@ Senge's bounded-error heavy-tail estimator [2] already achieves the three-regime
 The bounded-error theorem, with implementation and query caps described [here](bounded-error-input.md), supplies $A_{h,\delta}$ for $0\lt h\lt \sigma$ and $0\lt \delta\lt 1/2$, with
 
 ```math
-\Pr\bigl(\|A_{h,\delta}-\mu\|_2>h\bigr)\le\delta
+\Pr\bigl(\|A_{h,\delta}-\mu\|_2\gt h\bigr)\le\delta
 ```
 
 and a worst-case query count $\widetilde O_p(F_p(d,\sigma/h))$ with logarithmic dependence on $1/\delta$. The cap includes failed mass-estimation trials: mass estimates are clipped to their known upper bounds before selecting sampling budgets, and fixed-length amplification or a capped number of attempts is used. Thus a zero-probability shell does not trigger an indefinite retry.
@@ -75,21 +79,26 @@ A high-probability bound alone does **not** imply a useful unconditional moment 
 By the moment bound, independence, and a union bound over triples,
 
 ```math
-\Pr\bigl(\|Z-\mu\|_2>3r\bigr)
-\le\min\{1,10(\sigma/r)^{3p}\}.
+\Pr\bigl(\|Z-\mu\|_2\gt 3r\bigr)
+\le\min(1,10(\sigma/r)^{3p}).
 ```
 
-Integrating the tail above $3\sigma$ gives
+To integrate this tail, let $`W=\|Z-\mu\|_2`$. Its moment satisfies
 
 ```math
-\begin{aligned}
-\mathbb E\|Z-\mu\|_2^{2p}
-&=2p\int_0^\infty v^{2p-1}
-  \Pr(\|Z-\mu\|_2>v)\,dv\\
-&\le (3\sigma)^{2p}
-  +20p(3\sigma)^{3p}\int_{3\sigma}^\infty v^{-p-1}\,dv\\
-&=21(3\sigma)^{2p}.
-\end{aligned}
+\mathbb E W^{2p}=2p\int_0^\infty v^{2p-1}\Pr(W\gt v)\,dv.
+```
+
+Split the integral at $3\sigma$. The first part is at most $(3\sigma)^{2p}$; the second part is at most
+
+```math
+20p(3\sigma)^{3p}\int_{3\sigma}^\infty v^{-p-1}\,dv.
+```
+
+This second bound equals $20(3\sigma)^{2p}$. Thus
+
+```math
+\mathbb E W^{2p}\le21(3\sigma)^{2p}.
 ```
 
 Hence $C_p=21\cdot3^{2p}$ suffices. The algorithm uses five charged ordinary samples; no assumption on the location of $\mu$ is made.
@@ -119,20 +128,31 @@ There are three cases.
 2. If $`\|Z-\mu\|_2\le R`$ but the call fails, both $H_h$ and $\mu$ are in that ball. The error is at most $2R$.
 3. If $`W=\|Z-\mu\|_2\gt R`$, the projected output is at most $R+W\lt 2W$ from $\mu$, regardless of the bounded-error call's result.
 
-The unconditional moment is consequently bounded by
+Write $`E_h=\mathbb E\|H_h-\mu\|_2^p`$ and let
 
 ```math
-\begin{aligned}
-\mathbb E\|H_h-\mu\|_2^p
-&\le (h/4)^p+(2R)^p\delta
-       +2^p\mathbb E[W^p1_{\{W>R\}}]\\
-&\le (h/4)^p+(2R)^p\delta
-       +\frac{2^pC_p\sigma^{2p}}{R^p}\\
-&\le 3(h/4)^p\le h^p .
-\end{aligned}
+T_R=\mathbb E[W^p1_{W\gt R}].
 ```
 
-Here $`W^p1_{\{W\gt R\}}\le W^{2p}/R^p`$, and we used Lemma 2. The bound includes the bad-center and bad-estimation trials. Nothing is rejected.
+The three cases give
+
+```math
+E_h\le (h/4)^p+(2R)^p\delta+2^p T_R.
+```
+
+On the tail, $`W^p1_{W\gt R}\le W^{2p}/R^p`$. Using Lemma 2,
+
+```math
+T_R\le C_p\sigma^{2p}/R^p.
+```
+
+Substituting the chosen $R$ and $\delta$ yields
+
+```math
+E_h\le 3(h/4)^p\le h^p.
+```
+
+The bound includes the bad-center and bad-estimation trials. Nothing is rejected.
 
 The query cost is five samples plus one bounded-error call (the projection is classical postprocessing). We have
 
@@ -147,7 +167,7 @@ Thus the stronger confidence requirement costs logarithmic factors only. Changin
 Consider first $1\lt p\lt 2$ and define
 
 ```math
-\kappa_p=\max\{2,b\}.
+\kappa_p=\max(2,b).
 ```
 
 At any fixed $d$, increasing the ratio $t$ by $c\ge1$ increases the frontier by at most $c^{\kappa_p}$:
@@ -161,7 +181,7 @@ For $p\le4/3$ this follows from the scalar branch. For $p\gt 4/3$ each of the tw
 Choose a level exponent $\gamma$ satisfying
 
 ```math
-\kappa_p<\gamma<\frac{p}{p-1}.
+\kappa_p\lt \gamma\lt \frac{p}{p-1}.
 ```
 
 This is possible for every fixed $1\lt p\lt 2$: $b\lt p/(p-1)$ and $2\lt p/(p-1)$. (The endpoint $p=2$ is handled separately below.) Use a geometric random integer $J\ge1$ with probabilities
@@ -187,19 +207,19 @@ By Lemma 3, $H_{h_j}$ converges to $\mu$ in $L^p$ and hence in $L^1$. Furthermor
 
 ```math
 \sum_{j=1}^{\infty}\mathbb E\|D_j\|_2
-\le\sum_{j=1}^{\infty}(h_j+h_{j-1})=3h_0<\infty.
+\le\sum_{j=1}^{\infty}(h_j+h_{j-1})=3h_0\lt \infty.
 ```
 
-The randomized correction is therefore absolutely integrable. This justifies the interchange of expectation and the infinite sum. Telescoping yields
+The randomized correction is therefore absolutely integrable. This justifies the interchange of expectation and the infinite sum. To telescope, write $m_j=\mathbb EH_{h_j}$. We obtain
 
 ```math
-\begin{aligned}
-\mathbb E\widehat\mu
-&=\mathbb EH_{h_0}
-  +\sum_{j=1}^\infty
-    (\mathbb EH_{h_j}-\mathbb EH_{h_{j-1}})\\
-&=\lim_{j\to\infty}\mathbb EH_{h_j}=\mu .
-\end{aligned}
+\mathbb E\widehat\mu=m_0+\sum_{j=1}^\infty(m_j-m_{j-1}).
+```
+
+The right-hand side equals
+
+```math
+\lim_{j\to\infty}m_j=\mu.
 ```
 
 The equality uses the complete distribution of $J$; truncating it at a fixed maximum does not in general preserve exact unbiasedness.
@@ -213,14 +233,22 @@ By Minkowski's inequality and Lemma 3,
 \le h_j+h_{j-1}=3h_0 2^{-j}.
 ```
 
-Conditionally on $J=j$, the fresh calls have the marginal laws used in $D_j$. Therefore
+Conditionally on $J=j$, the fresh calls have the marginal laws used in $D_j$. Write the correction moment as
 
 ```math
-\begin{aligned}
-\mathbb E\left\|\frac{D_J}{w_J}\right\|_2^p
-&=\sum_{j=1}^\infty w_j^{1-p}\mathbb E\|D_j\|_2^p\\
-&\le (3h_0)^p\sum_{j=1}^\infty w_j^{1-p}2^{-pj}.
-\end{aligned}
+V=\mathbb E\left\|\frac{D_J}{w_J}\right\|_2^p.
+```
+
+The level law gives
+
+```math
+V=\sum_{j=1}^\infty w_j^{1-p}\mathbb E\|D_j\|_2^p.
+```
+
+Hence
+
+```math
+V\le (3h_0)^p\sum_{j=1}^\infty w_j^{1-p}2^{-pj}.
 ```
 
 The last series has ratio $2^{\gamma(p-1)-p}\lt 1$. Denote its sum by $S_{p,\rho}$, a finite constant independent of $d,\sigma,\varepsilon$. A second use of Minkowski yields
