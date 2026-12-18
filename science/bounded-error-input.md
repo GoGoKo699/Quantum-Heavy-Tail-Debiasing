@@ -30,15 +30,18 @@ t=\frac{\sigma}{\varepsilon},\qquad
 b=\frac{p}{2(p-1)},\qquad
 a=\frac{3p-4}{4(p-1)}.
 ```
-Write
+For $1\lt p\le4/3$, define the rate
 
 ```math
-F_p(d,t)=
-\begin{cases}
-t^b, & 1<p\le 4/3,\\
-\min\{d^a t^b,t^2\}, & 4/3<p\le 2.
-\end{cases}
+F_p(d,t)=t^b.
 ```
+
+For $4/3\lt p\le 2$, define
+
+```math
+F_p(d,t)=\min\{d^a t^b,t^2\}.
+```
+
 For $p\gt 4/3$, the two terms meet at $d=t^2$, because $2a+b=2$. The $p=2$ endpoint is the standard bounded-variance law $`\min\{\sqrt{d}\,t,t^2\}`$.
 
 **Bounded-error theorem (inherited).** With success probability at least $1-\delta$, for $0\lt \delta\lt 1/2$, an estimate $A_\varepsilon$ of $\mu$ satisfies $`\|A_\varepsilon-\mu\|_2\le\varepsilon`$ with a worst-case query budget
@@ -64,7 +67,7 @@ Condition on the centering success and let $Y=X-\zeta$ and $S=2\sigma$. The elem
 For $R\gt 0$, the discarded mean outside radius $R$ has norm at most $S^p/R^{p-1}$. Choose $J$ to be the smallest nonnegative integer such that $R_J\ge (4S^p/\varepsilon)^{1/(p-1)}$, where $R_j=S2^j$. Define $`D_0=\{\|Y\|_2\le R_0\}`$ and
 
 ```math
-D_j=\{R_{j-1}<\|Y\|_2\le R_j\},\qquad 1\le j\le J.
+D_j=\{R_{j-1}\lt \|Y\|_2\le R_j\},\qquad 1\le j\le J.
 ```
 The desired mean differs from $\zeta+\sum_{j=0}^J v_j$, with $`v_j=\mathbb{E}[Y\,1_{D_j}]`$, by at most $\varepsilon/4$. There are $J+1=O_p(1+\log t)$ shells. From Markov's inequality their probabilities $q_j$ have explicit bounds $q_j\le u_j$, where $u_0=1$ and
 
@@ -91,11 +94,20 @@ Draw an independent batch of these masked samples and apply a dimension-independ
 The estimate of $v_j=qm$ is $\widehat q$ times this batch estimate $\overline V$. On success,
 
 ```math
-\|\widehat q\overline V-qm\|_2
-\le \widehat q\|\overline V-\mathbb{E}V\|_2
-+|\widehat q-q|R+\widehat q fR
-<\eta.
+\|\widehat q\overline V-qm\|_2\le E_1+E_2+E_3.
 ```
+Here the separate error terms are
+
+```math
+E_1=\widehat q\|\overline V-\mathbb{E}V\|_2,
+```
+
+```math
+E_2=|\widehat q-q|R,\qquad E_3=\widehat q fR.
+```
+
+They satisfy $E_1\le\eta/3$, $E_2\le\eta/20$, and $E_3\le\eta/20$, so their sum is below $\eta$.
+
 The number of original oracle calls per amplified experiment is $\widetilde O(1/\sqrt{\widehat q})$. Including the mass estimate, each shell therefore costs
 
 ```math

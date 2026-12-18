@@ -15,16 +15,24 @@ This is the closest problem statement and lower-bound source. Definition 2.2 def
 - Theorem 3.9 gives the lower bound for Problem 3.1; Theorem 3.10 gives the corresponding lower bound for Problem 3.2 with **worst-case expected** query count. Both are explicitly attributed and used here, not proved afresh. They establish the three regimes later matched by the bounded-error result of LAIF.
 - Theorem 5.3, Algorithm 4 and the projected stochastic subgradient analysis in Appendix E.2 show how the unbiased mean estimator is used in convex stochastic optimization. The present project retains that optimization framework and replaces its mean-estimation cost.
 
-In terms of the dimension $d$ and accuracy ratio $t=\sigma/\varepsilon$, the lower bound of either mean-estimation theorem is $\Omega_p(F_p(d,t))$, where
+In terms of the dimension $d$ and accuracy ratio $t=\sigma/\varepsilon$, the lower bound of either mean-estimation theorem is $\Omega_p(F_p(d,t))$. Write
 
 ```math
-F_p(d,t)=
-\begin{cases}
-t^{p/[2(p-1)]},& 1<p\le4/3,\\
-\min\{d^{(3p-4)/[4(p-1)]}t^{p/[2(p-1)]},t^2\},
-& 4/3<p\le 2.
-\end{cases}
+b=\frac{p}{2(p-1)},\qquad a=\frac{3p-4}{4(p-1)}.
 ```
+
+For $1\lt p\le4/3$,
+
+```math
+F_p(d,t)=t^b.
+```
+
+For $4/3\lt p\le2$,
+
+```math
+F_p(d,t)=\min\{d^a t^b,t^2\}.
+```
+
 The unbiased lower bound is the one pertinent to the new theorem in this project.
 
 Source inspection: the [author-distributed complete v1 preprint](https://www.researchgate.net/publication/410931429_Quantum_Speedups_for_Stochastic_Optimization_with_Heavy-Tailed_Noise) was available and read at Definition 2.2, Lemma 3.3, Problems 3.1–3.2, Theorems 3.4, 3.7, 3.9–3.10, Algorithm 2, Theorem 5.3 and relevant appendices. The revised version's arXiv abstract and version metadata were available, but its full exact v2 PDF was not directly accessible during source inspection. The authors' later [QTML 2026 extended abstract](https://indico.nithecs.ac.za/event/12/contributions/506/attachments/379/416/QTML_On_the_Query_Complexity_of_Quantum_Mean_Estimation_For_Multivariate_Heavy_Tailed_Distributions%20%281%29.pdf), presented on [8 December 2026](https://indico.nithecs.ac.za/event/12/contributions/506/), independently states the same access model (Definition 1.3), the two estimation tasks (Problems 1.4–1.5), and the rates and lower bounds for both (Tables 1–2). The source boundary is therefore precise: the numbered theorem references above refer to the inspected v1 text.

@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 25
     env:
       PROBE_PAGE: 'README.md'
-      CAPTURE_REVISION: '23f34391ab26f101f927d8bc813090c4e73d280c'
+      CAPTURE_REVISION: 'b11a45e2d89fa63d3514c6e8acf513fae908160c'
     steps:
       - name: Check out the validation branch and exact source history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
