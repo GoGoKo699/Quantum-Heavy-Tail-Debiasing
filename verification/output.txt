@@ -1,0 +1,13 @@
+PASS: exact rate identities and summability signs for 12 p values
+PASS: exact dyadic geometric ratios for all 12 feasible schedules
+PASS: 4368 exact log-coordinate growth cases (364 p=2 cases)
+PASS: convex exponent identities and strict improvement precisely for p<2
+PASS: 3072 ordered five-sample tuples; 17196 majority-radius implications (exact)
+PASS: 432 finite tail checks (union bound exact; real powers floating)
+PASS: 576 projection outcomes, including 24 outside-ball center cases
+PASS: p=2 exact toy E[output]=mu, second central moment=9/4, expected toy cost=7
+PASS: p=2 cutoff 12 still has bias 1/8192; tail second moment=4782969/67108864
+PASS: p=3/2 exact geometric correction moment=2020/5841, omitted tail ratio=(101/160)^12
+PASS: 48 rare-gradient p-moment/scaling checks; 18 exact capped-stopping identities
+PASS: classical affine lower-bound algebra (necessary hit probability >=3/4)
+ALL CHECKS PASSED (algebra and finite toy tests only).

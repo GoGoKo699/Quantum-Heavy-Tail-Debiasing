@@ -1,0 +1,29 @@
+# Quantum Heavy-Tail Debiasing
+
+> Exactly unbiased quantum vector mean estimation under a central p-th moment bound, with matched expected-query powers and a uniform-in-dimension convex optimization consequence.
+
+## Authoritative routes
+
+- [README](README.md): research question, principal results, model, caveats.
+- [Science](science/README.md): read the bounded-error input, unbiased construction and optimization in that order.
+- [Bounded-error input](science/bounded-error-input.md): prior three-regime theorem of Senge/LAIF, capped shell estimation, dimension-independent query logarithms.
+- [Exact unbiased estimation](science/debiasing.md): theorem, robust center and projection lemmas.
+- [Randomized precision](science/randomized-level.md): tuned level distribution, exact telescoping, moment and query bounds.
+- [Frontier](science/mean-frontier.md): p=2 endpoint and lower-bound attribution.
+- [Convex stochastic optimization](science/convex-optimization.md): model and projected descent.
+- [Quantum convex upper bound](science/convex-quantum-upper.md): all-dimensional expected-query scaling.
+- [Classical comparison](science/convex-query-comparison.md): adaptive rare-event lower bound and exponent comparison.
+- [Related work](references/related-work.md): inherited contributions and comparison boundaries.
+- [Bibliography](references/references.bib): structured sources.
+- [Learning](learning/README.md): thirty milestones.
+- [Educational anchor and bridge](learning/anchor.md): verified thesis and source-to-project route.
+- [Verification](verification/README.md): deterministic finite checks (Python 3); expected output in verification/output.txt.
+
+## Essential distinctions
+
+- The mean theorem is exact unbiasedness and controlled p-th error moment, not merely success probability. Every oracle call, including inverse and measured calls, is charged.
+- The all-regime bounded-error law and mean lower bounds are previous results; the added construction preserves that law under exact unbiasedness.
+- Random precision has no deterministic cap; expected cost is finite. A finite cutoff can introduce bias. The proof assumes ideal arithmetic and a represented finite-valued law.
+- Uniform dimension refers to oracle calls, not vector processing, output size, gates or elapsed time.
+- Quantum convex complexity is an upper bound, compared to matching classical upper/lower complexity in the stipulated access model. No strict p=2 high-dimensional improvement or optimal quantum convex rate is claimed.
+- Finite checks are not quantum-circuit simulations or proofs of asymptotics.
