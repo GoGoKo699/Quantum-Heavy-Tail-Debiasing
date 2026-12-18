@@ -103,37 +103,37 @@ In the source pointers, **Hamoudi** means the [verified 2021 doctoral thesis](an
 ### M19 — Why arrange estimates at geometrically finer precision?
 - **Understanding target:** Recognize a sequence converging to the true mean in p-th mean error, and distinguish the growth in query cost from decay of expected corrections.
 - **Dependencies and role:** M13, M18; constructs the convergent approximation sequence.
-- **Connection and sources:** Differences of adjacent levels generate a telescoping identity that would be infinite if evaluated directly. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** Differences of adjacent levels generate a telescoping identity that would be infinite if evaluated directly. [Randomized precision](../science/randomized-level.md).
 
 ### M20 — How does one random level replace an infinite sum?
 - **Understanding target:** Explain why weighting the chosen adjacent-level difference by the reciprocal of its selection probability reproduces the sum of expected differences.
 - **Dependencies and role:** M19; states the debiasing mechanism.
-- **Connection and sources:** A base estimate plus the randomized correction returns an exactly unbiased classical vector, under the stated summability conditions. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** A base estimate plus the randomized correction returns an exactly unbiased classical vector, under the stated summability conditions. [Randomized precision](../science/randomized-level.md).
 
 ### M21 — Why is telescoping expectation justified?
 - **Understanding target:** Explain absolute summability of expected differences and convergence of the level means; distinguish the formal infinite identity from a valid interchange with expectation.
 - **Dependencies and role:** M18–M20; verifies exact rather than approximate unbiasedness.
-- **Connection and sources:** No residual truncation bias is left by an artificial finite level cap. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** No residual truncation bias is left by an artificial finite level cap. [Randomized precision](../science/randomized-level.md).
 
 ### M22 — When does the expected query cost converge?
 - **Understanding target:** Relate the increase of the per-level query budget to the decreasing probability of selecting the level; distinguish a uniform expected budget from a worst-case cap on realized queries.
 - **Dependencies and role:** M13, M19, M20; controls the work of sampling the correction.
-- **Connection and sources:** The random level is unbounded; its cost-weighted geometric series must converge despite logarithmic overhead factors. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** The random level is unbounded; its cost-weighted geometric series must converge despite logarithmic overhead factors. [Randomized precision](../science/randomized-level.md).
 
 ### M23 — When does the p-th error moment converge?
 - **Understanding target:** Explain how the reciprocal-probability correction enlarges high-level outputs and why moment convergence imposes the opposite inequality on the probability exponent from cost convergence.
 - **Dependencies and role:** M18–M22; controls the statistical effect of the correction.
-- **Connection and sources:** The correction's expected p-th power is weighted by selection probability raised to the power 1 minus p. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** The correction's expected p-th power is weighted by selection probability raised to the power 1 minus p. [Randomized precision](../science/randomized-level.md).
 
 ### M24 — Why does the variance endpoint require care?
 - **Understanding target:** Distinguish fixed p below 2, where the cost and moment exponents admit a strict overlap, from p = 2, where the high-dimensional ceiling can close that overlap.
 - **Dependencies and role:** M13, M22, M23; tests the boundary rather than extrapolating the proof.
-- **Connection and sources:** The endpoint uses an ordinary sample mean in the high-dimensional regime and the low-dimensional quantum rate for all finer precisions otherwise. [Debiasing](../science/debiasing.md).
+- **Connection and sources:** The endpoint uses an ordinary sample mean in the high-dimensional regime and the low-dimensional quantum rate for all finer precisions otherwise. [Endpoint and frontier](../science/mean-frontier.md).
 
 ### M25 — What makes the unbiased rate sharp?
 - **Understanding target:** Combine the projected estimates and randomized correction with the endpoint branch and inherited lower bound; state how the resulting all-regime upper and lower bounds agree up to polylogarithms.
 - **Dependencies and role:** M14–M24; synthesizes the estimation result.
-- **Connection and sources:** The claim is in expected queries with the prescribed p-th error moment, not an exact gate count or runtime statement. [Debiasing](../science/debiasing.md), [scientific overview](../science/README.md).
+- **Connection and sources:** The claim is in expected queries with the prescribed p-th error moment, not an exact gate count or runtime statement. [Endpoint and frontier](../science/mean-frontier.md), [scientific overview](../science/README.md).
 
 ### M26 — Why does stochastic optimization ask for unbiased gradients?
 - **Understanding target:** Distinguish a chosen subgradient (the gradient when differentiable) from a noisy oracle vector with that conditional mean; explain why bias can introduce a systematic direction error.
@@ -148,12 +148,12 @@ In the source pointers, **Hamoudi** means the [verified 2021 doctoral thesis](an
 ### M28 — How are iteration count and estimation precision balanced?
 - **Understanding target:** Explain why solving each gradient estimation problem at the final objective precision can be wasteful; connect the required per-step p-th error to the final optimization accuracy.
 - **Dependencies and role:** M25–M27; joins local progress across iterations.
-- **Connection and sources:** The total query count multiplies the number of gradient updates by a uniform expected cost at the chosen inner precision. [Convex optimization](../science/convex-optimization.md).
+- **Connection and sources:** The total query count multiplies the number of gradient updates by a uniform expected cost at the chosen inner precision. [Quantum upper bound](../science/convex-quantum-upper.md).
 
 ### M29 — What proves the strict fixed-tail quantum improvement?
 - **Understanding target:** Compare the two quantum exponents in the fixed-p regimes with the classical exponent p/(p-1), and explain why two opposite linear objectives with rarely nonzero samples force a classical algorithm to see the rare informative event.
 - **Dependencies and role:** M03, M13, M25, M28; interprets the upper bound against a defined classical-access comparator.
-- **Connection and sources:** The separation is dimension-independent in query complexity for fixed p below 2 and fixed problem scales; it is not a hardware or practical-runtime guarantee. [Convex optimization](../science/convex-optimization.md).
+- **Connection and sources:** The separation is dimension-independent in query complexity for fixed p below 2 and fixed problem scales; it is not a hardware or practical-runtime guarantee. [Classical comparison](../science/convex-query-comparison.md).
 
 ### M30 — What is proved, inherited, and still limited?
 - **Understanding target:** Retell the full path from coherent heavy-tailed sampling to bounded-error input, robust projection, unbiased geometric correction, and projected convex optimization while distinguishing the inherited rates from the new transfer.
