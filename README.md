@@ -50,8 +50,8 @@ The quantum exponent is strictly smaller than the classical exponent for every f
 
 - [Scientific account and proof map](science/README.md)
 - [Sampling model and inherited bounded-error theorem](science/bounded-error-input.md)
-- [Unbiased construction and matched query frontier](science/debiasing.md)
-- [Convex optimization and classical obstruction](science/convex-optimization.md)
+- [Unbiased theorem and moment control](science/debiasing.md) · [Randomized precision proof](science/randomized-level.md) · [Endpoint and matching lower bound](science/mean-frontier.md)
+- [Convex optimization model and descent](science/convex-optimization.md) · [Quantum upper bound](science/convex-quantum-upper.md) · [Classical obstruction and comparison](science/convex-query-comparison.md)
 - [Related work and precise attribution](references/related-work.md) · [Bibliography](references/references.bib)
 - [Thirty-milestone learning route](learning/README.md) · [Educational anchor and bridge](learning/anchor.md)
 - [Reproducible checks](verification/README.md) · [Recorded output](verification/output.txt)

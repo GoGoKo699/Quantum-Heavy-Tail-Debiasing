@@ -7,8 +7,12 @@
 - [README](README.md): research question, principal results, model, caveats.
 - [Science](science/README.md): read the bounded-error input, unbiased construction and optimization in that order.
 - [Bounded-error input](science/bounded-error-input.md): prior three-regime theorem of Senge/LAIF, capped shell estimation, dimension-independent query logarithms.
-- [Exact unbiased estimation](science/debiasing.md): theorem, robust center and projection lemmas, tuned random level, p=2 endpoint, lower-bound attribution.
-- [Convex stochastic optimization](science/convex-optimization.md): projected descent, query upper bounds and adaptive classical rare-event lower bound.
+- [Exact unbiased estimation](science/debiasing.md): theorem, robust center and projection lemmas.
+- [Randomized precision](science/randomized-level.md): tuned level distribution, exact telescoping, moment and query bounds.
+- [Frontier](science/mean-frontier.md): p=2 endpoint and lower-bound attribution.
+- [Convex stochastic optimization](science/convex-optimization.md): model and projected descent.
+- [Quantum convex upper bound](science/convex-quantum-upper.md): all-dimensional expected-query scaling.
+- [Classical comparison](science/convex-query-comparison.md): adaptive rare-event lower bound and exponent comparison.
 - [Related work](references/related-work.md): inherited contributions and comparison boundaries.
 - [Bibliography](references/references.bib): structured sources.
 - [Learning](learning/README.md): thirty milestones.
