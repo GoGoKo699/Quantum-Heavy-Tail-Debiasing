@@ -4,7 +4,7 @@ An exactly unbiased mean estimator can be used at every step of projected stocha
 
 ## Problem and oracle
 
-Fix $1\lt p\le 2$ and constants $D,G,\sigma\gt0$. Let $d\ge1$ be arbitrary, let $K\subseteq\mathbb R^d$ be a nonempty closed convex set of diameter at most $D$ with an available Euclidean projection, and let $f:K\to\mathbb R$ be convex. At each $x\in K$ there is a chosen subgradient $s(x)$ with $\|s(x)\|_2\le G$ (the gradient when differentiable). The subgradient inequalities imply that $f$ is Lipschitz on the compact set $K$, so a minimizer $x^*\in K$ exists.
+Fix $1\lt p\le 2$ and constants $D,G,\sigma\gt0$. Let $d\ge1$ be arbitrary, let $K\subseteq\mathbb R^d$ be a nonempty closed convex set of diameter at most $D$ with an available Euclidean projection, and let $f:K\to\mathbb R$ be convex. At each $x\in K$ there is a chosen subgradient $s(x)$ with $`\|s(x)\|_2\le G`$ (the gradient when differentiable). The subgradient inequalities imply that $f$ is Lipschitz on the compact set $K$, so a minimizer $x^*\in K$ exists.
 
 A stochastic subgradient sample $Y(x)$ is a vector with finitely many encoded values, satisfying
 
@@ -41,7 +41,7 @@ For step size $\eta\gt0$, positive integer $T$ and $C_p=[4(p-1)]^{p-1}/p^p$, we 
 \le \frac{D^2}{2\eta T}+\eta G^2+
  C_p\eta^{p-1}D^{2-p}\tau^p.}
 ```
-**Proof.** Suppress the time index and put $z=x_{t+1}$, $x=x_t$, $g=g_t$, $e=e_t$, and $r=\|z-x\|_2\le D$. The variational inequality for Euclidean projection gives
+**Proof.** Suppress the time index and put $z=x_{t+1}$, $x=x_t$, $g=g_t$, $e=e_t$, and $`r=\|z-x\|_2\le D`$. The variational inequality for Euclidean projection gives
 
 ```math
 \langle g,z-x^*\rangle
@@ -108,7 +108,7 @@ Q_{\mathrm{convex}}(\epsilon)\le
 ```
 For the uniform claim the dimension-independent branch is actually used, rather than bounding a formula whose hidden logarithms could still depend on dimension. In the [bounded-error input](bounded-error-input.md), using only the amplified classical branch on each shell has cost at most $\widetilde O(u^{3/2}R^2/\eta_{\mathrm{shell}}^2)$. With $r=R/(2\sigma)\ge1$, $z=2\sigma/\eta_{\mathrm{shell}}$, this is at most $\widetilde O_p(z^2 r^{2-3p/2})$. Neither the amplitude estimates nor the vector median-of-means sample count has a dimension factor. For $p\le4/3$ the power of $r$ is nonnegative, and the maximum allowed radius $r=O_p(z^{1/(p-1)})$ gives $O_p(z^{p/[2(p-1)]})$. For $p\gt 4/3$ the power is negative, giving the bound $O_p(z^2)$. Summing over the logarithmically many shells introduces only accuracy and confidence logarithms.
 
-Robust projection and [randomized debiasing](debiasing.md) preserve that dimension-independent count: the finer-level costs grow as $2^{\kappa j}$ times a polynomial in the level $j$ and the original accuracy logarithm, with $\kappa=\max\{2,p/[2(p-1)]\}$. For $p\lt2$ a geometric level law with exponent strictly between $\kappa$ and $p/(p-1)$ makes both the expected call budget and the $p$-th error moment finite, uniformly in $d$. This is exactly the convergence condition of the unbiased estimator. Thus the displayed optimization upper bound hides only accuracy polylogarithms for fixed $p,D,G,\sigma$. The dimension-dependent estimator can improve the query count in smaller dimensions but is not needed for the uniform consequence.
+Robust projection and [randomized debiasing](debiasing.md) preserve that dimension-independent count: the finer-level costs grow as $2^{\kappa j}$ times a polynomial in the level $j$ and the original accuracy logarithm, with $`\kappa=\max\{2,p/[2(p-1)]\}`$. For $p\lt2$ a geometric level law with exponent strictly between $\kappa$ and $p/(p-1)$ makes both the expected call budget and the $p$-th error moment finite, uniformly in $d$. This is exactly the convergence condition of the unbiased estimator. Thus the displayed optimization upper bound hides only accuracy polylogarithms for fixed $p,D,G,\sigma$. The dimension-dependent estimator can improve the query count in smaller dimensions but is not needed for the uniform consequence.
 
 At $p=2$ the target $\tau$ does not shrink with $\epsilon$; a fixed batch of ordinary samples has unbiased error variance at most $\tau^2$, so the total query count is $O_{D,G,\sigma}(\epsilon^{-2})$. No strict high-dimensional advantage over classical sampling follows at this endpoint.
 

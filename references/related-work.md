@@ -11,7 +11,7 @@ The project studies **exactly unbiased multivariate mean estimation with a heavy
 This is the closest problem statement and lower-bound source. Definition 2.2 defines coherent preparation of a finite-valued random vector in a computational-basis value register, with normalized auxiliary states. Problems 3.1 and 3.2 distinguish high-probability error from unbiased estimation with controlled $p$-th error moment.
 
 - Theorem 3.4 gives a bounded-error estimator via robust centering, truncation and the bounded-variance quantum vector estimator.
-- Algorithm 2 and Theorem 3.7 already prove exact unbiasedness using multilevel randomization, with the same $\widetilde O_p(\sqrt d\,(\sigma/\varepsilon)^b)$ expected-query rate as their bounded-error construction, where $b=p/[2(p-1)]$.
+- Algorithm 2 and Theorem 3.7 already prove exact unbiasedness using multilevel randomization, with the same $`\widetilde O_p(\sqrt d\,(\sigma/\varepsilon)^b)`$ expected-query rate as their bounded-error construction, where $b=p/[2(p-1)]$.
 - Theorem 3.9 gives the lower bound for Problem 3.1; Theorem 3.10 gives the corresponding lower bound for Problem 3.2 with **worst-case expected** query count. Both are explicitly attributed and used here, not proved afresh. They establish the three regimes later matched by the bounded-error result of LAIF.
 - Theorem 5.3, Algorithm 4 and the projected stochastic subgradient analysis in Appendix E.2 show how the unbiased mean estimator is used in convex stochastic optimization. The present project retains that optimization framework and replaces its mean-estimation cost.
 

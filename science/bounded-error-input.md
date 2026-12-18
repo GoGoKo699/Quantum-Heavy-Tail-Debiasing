@@ -39,9 +39,9 @@ t^b, & 1<p\le 4/3,\\
 \min\{d^a t^b,t^2\}, & 4/3<p\le 2.
 \end{cases}
 ```
-For $p\gt 4/3$, the two terms meet at $d=t^2$, because $2a+b=2$. The $p=2$ endpoint is the standard bounded-variance law $\min\{\sqrt{d}\,t,t^2\}$.
+For $p\gt 4/3$, the two terms meet at $d=t^2$, because $2a+b=2$. The $p=2$ endpoint is the standard bounded-variance law $`\min\{\sqrt{d}\,t,t^2\}`$.
 
-**Bounded-error theorem (inherited).** With success probability at least $1-\delta$, for $0\lt \delta\lt 1/2$, an estimate $A_\varepsilon$ of $\mu$ satisfies $\|A_\varepsilon-\mu\|_2\le\varepsilon$ with a worst-case query budget
+**Bounded-error theorem (inherited).** With success probability at least $1-\delta$, for $0\lt \delta\lt 1/2$, an estimate $A_\varepsilon$ of $\mu$ satisfies $`\|A_\varepsilon-\mu\|_2\le\varepsilon`$ with a worst-case query budget
 
 ```math
 \widetilde O_p(F_p(d,t)).
@@ -54,35 +54,35 @@ The following derivation spells out the shell method of Senge, using the quantum
 
 ### 1. Center and truncate
 
-Obtain a rough estimate $\zeta$ with $\|\zeta-\mu\|_2\le\sigma$ with failure probability at most $\delta/2$. The classical robust mean estimator of Luo et al., Theorem 2.5, does this using $O_p(\log(1/\delta))$ charged classical samples at this fixed relative accuracy.
+Obtain a rough estimate $\zeta$ with $`\|\zeta-\mu\|_2\le\sigma`$ with failure probability at most $\delta/2$. The classical robust mean estimator of Luo et al., Theorem 2.5, does this using $O_p(\log(1/\delta))$ charged classical samples at this fixed relative accuracy.
 
 Condition on the centering success and let $Y=X-\zeta$ and $S=2\sigma$. The elementary inequality for the $p$-th power of a sum gives
 
 ```math
 \mathbb{E}\|Y\|_2^p\le S^p.
 ```
-For $R\gt 0$, the discarded mean outside radius $R$ has norm at most $S^p/R^{p-1}$. Choose $J$ to be the smallest nonnegative integer such that $R_J\ge (4S^p/\varepsilon)^{1/(p-1)}$, where $R_j=S2^j$. Define $D_0=\{\|Y\|_2\le R_0\}$ and
+For $R\gt 0$, the discarded mean outside radius $R$ has norm at most $S^p/R^{p-1}$. Choose $J$ to be the smallest nonnegative integer such that $R_J\ge (4S^p/\varepsilon)^{1/(p-1)}$, where $R_j=S2^j$. Define $`D_0=\{\|Y\|_2\le R_0\}`$ and
 
 ```math
 D_j=\{R_{j-1}<\|Y\|_2\le R_j\},\qquad 1\le j\le J.
 ```
-The desired mean differs from $\zeta+\sum_{j=0}^J v_j$, with $v_j=\mathbb{E}[Y\,1_{D_j}]$, by at most $\varepsilon/4$. There are $J+1=O_p(1+\log t)$ shells. From Markov's inequality their probabilities $q_j$ have explicit bounds $q_j\le u_j$, where $u_0=1$ and
+The desired mean differs from $\zeta+\sum_{j=0}^J v_j$, with $`v_j=\mathbb{E}[Y\,1_{D_j}]`$, by at most $\varepsilon/4$. There are $J+1=O_p(1+\log t)$ shells. From Markov's inequality their probabilities $q_j$ have explicit bounds $q_j\le u_j$, where $u_0=1$ and
 
 ```math
 u_j=\min\{1,(S/R_{j-1})^p\}\quad(j\ge 1).
 ```
 ### 2. Estimate each shell by the cheaper of two procedures
 
-Give each shell a norm error budget $\eta=\varepsilon/[2(J+1)]$. If $u_jR_j\le\eta$, return zero. Otherwise write $R,u,q,D$ for the shell's radius, mass bound, actual mass and predicate.
+Give each shell a norm error budget $\eta=\varepsilon/[2(J+1)]$. If $u_{j}R_{j}\le\eta$, return zero. Otherwise write $R,u,q,D$ for the shell's radius, mass bound, actual mass and predicate.
 
-**Quantum bounded-variance branch.** Use the original oracle and reversible arithmetic to produce $W=Y\,1_D$. Its covariance trace is at most $uR^2$. The bounded-variance subroutine estimates $\mathbb{E}W$ within $\eta$ at query cost
+**Quantum bounded-variance branch.** Use the original oracle and reversible arithmetic to produce $`W=Y\,1_D`$. Its covariance trace is at most $uR^2$. The bounded-variance subroutine estimates $\mathbb{E}W$ within $\eta$ at query cost
 
 ```math
 \widetilde O\left(\frac{\sqrt d\,\sqrt u\,R}{\eta}\right).
 ```
 This invokes the original sampler and its inverse a constant number of times per transformed-oracle query. It does not require a separately supplied sampler for the shell.
 
-**Amplified classical branch.** Estimate $q$ to additive error $\tau=\eta/(20R)$. The amplitude-estimation bound $O(\sqrt q/N+N^{-2})$ gives query cost $\widetilde O(\sqrt u\,R/\eta)$, since $uR\gt \eta$. Clip the result $\widehat q$ into the known interval $[0,u]$. If $\widehat q\le 2\tau$, return zero. When the mass estimate succeeds, the resulting shell error is at most $3\tau R\lt \eta$.
+**Amplified classical branch.** Estimate $q$ to additive error $\tau=\eta/(20R)$. The amplitude-estimation bound $O(\sqrt q/N+N^{-2})$ gives query cost $`\widetilde O(\sqrt u\,R/\eta)`$, since $uR\gt \eta$. Clip the result $\widehat q$ into the known interval $[0,u]$. If $\widehat q\le 2\tau$, return zero. When the mass estimate succeeds, the resulting shell error is at most $3\tau R\lt \eta$.
 
 Otherwise, on success of the mass estimate, $q\ge\widehat q/2$. Fixed-point amplitude amplification with this lower probability bound prepares a state whose good component has exactly the distribution of $Y$ conditioned on $D$ and whose failure probability is at most $\eta/(20uR)$. Measure it; output zero on a failure outcome, without repeating or postselecting. The resulting random vector $V$ has norm at most $R$ and mean $(1-f)m$, where $m=\mathbb{E}[Y\mid D]$ and $0\le f\le\eta/(20uR)$. This follows from the two-dimensional invariant subspace of amplitude amplification: the normalized good component does not change.
 
