@@ -30,7 +30,7 @@ Its worst-case expected query complexity, up to logarithmic factors, is
 | $4/3\lt p\le2$, $d\le t^2$ | $d^a t^b$ |
 | $4/3\lt p\le2$, $d\ge t^2$ | $t^2$ |
 
-Both expressions meet at $d=t^2$. At $p=2$ this is the familiar $\min\{\sqrt d\,t,t^2\}$ law. The estimator can have an unbounded random precision level, but the expected number of oracle calls is finite. No failed trials are discarded.
+Both expressions meet at $d=t^2$. At $p=2$ this is the familiar $`\min\{\sqrt d\,t,t^2\}`$ law. The estimator can have an unbounded random precision level, but the expected number of oracle calls is finite. No failed trials are discarded.
 
 The bounded-error rate was already reported by Senge in [LAIF, Section 10.31.3](https://arxiv.org/abs/2612.01141v1), with a [pinned detailed proof](https://github.com/ssenge/LAIF/blob/eed24c0d3138b37a92e6788444067fa6929f9f9c/laif/heavy-tailed-quantum-mean-estimation/README.md). The lower bounds and earlier multilevel debiasing method are due to [Luo et al.](https://arxiv.org/abs/2607.25492). Our contribution is the rate-preserving **unbiased** construction; the bounded-error theorem and lower bounds are inherited.
 

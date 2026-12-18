@@ -60,7 +60,7 @@ and a worst-case query count $\widetilde O_p(F_p(d,\sigma/h))$ with logarithmic 
 
 The polylogarithmic factors can be taken to depend on $\sigma/h$ and $1/\delta$ alone, not on arbitrarily large $d$. Writing $t_h=\sigma/h$, the quantum shell branch is selected only if $\sqrt d\le uR/\eta=O_p(t_h(1+\log t_h))$. Any logarithmic dependence on $d$ in the bounded-variance subroutine is therefore absorbed by the accuracy logarithm. The conditional accelerated-classical branch is dimension-free in query count. This is important when interpreting the all-dimension ceiling. It does not remove the dimension dependence of manipulating and returning a vector.
 
-A high-probability bound alone does **not** imply a useful unconditional moment or exact unbiasedness. A failed trial could return a vector arbitrarily far from $\mu$. We first control failures without assuming any a priori bound on $\|\mu\|_2$.
+A high-probability bound alone does **not** imply a useful unconditional moment or exact unbiasedness. A failed trial could return a vector arbitrarily far from $\mu$. We first control failures without assuming any a priori bound on $`\|\mu\|_2`$.
 
 ## A robust sample center
 
@@ -70,7 +70,7 @@ A high-probability bound alone does **not** imply a useful unconditional moment 
 \mathbb E\|Z-\mu\|_2^{2p}\le C_p\sigma^{2p}.
 ```
 
-**Proof.** Given samples $X_1,\ldots,X_5$, let $Z$ be a sample whose distance to the third-nearest sample (counting itself) is smallest. Resolve ties by sample index. If at least three samples lie within distance $r$ of $\mu$, a good candidate has third-nearest distance at most $2r$. The selected sample therefore has at least three samples at distance at most $2r$. This set of three intersects the set of three good samples. The triangle inequality gives $\|Z-\mu\|_2\le3r$.
+**Proof.** Given samples $X_1,\ldots,X_5$, let $Z$ be a sample whose distance to the third-nearest sample (counting itself) is smallest. Resolve ties by sample index. If at least three samples lie within distance $r$ of $\mu$, a good candidate has third-nearest distance at most $2r$. The selected sample therefore has at least three samples at distance at most $2r$. This set of three intersects the set of three good samples. The triangle inequality gives $`\|Z-\mu\|_2\le3r`$.
 
 By the moment bound, independence, and a union bound over triples,
 
@@ -115,9 +115,9 @@ Run the bounded-error estimator at accuracy $h/4$ and failure probability $\delt
 
 There are three cases.
 
-1. If $\|Z-\mu\|_2\le R$ and the bounded-error call succeeds, projection onto a convex ball containing $\mu$ does not increase the error. The error is at most $h/4$.
-2. If $\|Z-\mu\|_2\le R$ but the call fails, both $H_h$ and $\mu$ are in that ball. The error is at most $2R$.
-3. If $W=\|Z-\mu\|_2\gt R$, the projected output is at most $R+W\lt 2W$ from $\mu$, regardless of the bounded-error call's result.
+1. If $`\|Z-\mu\|_2\le R`$ and the bounded-error call succeeds, projection onto a convex ball containing $\mu$ does not increase the error. The error is at most $h/4$.
+2. If $`\|Z-\mu\|_2\le R`$ but the call fails, both $H_h$ and $\mu$ are in that ball. The error is at most $2R$.
+3. If $`W=\|Z-\mu\|_2\gt R`$, the projected output is at most $R+W\lt 2W$ from $\mu$, regardless of the bounded-error call's result.
 
 The unconditional moment is consequently bounded by
 
@@ -132,7 +132,7 @@ The unconditional moment is consequently bounded by
 \end{aligned}
 ```
 
-Here $W^p1_{\{W\gt R\}}\le W^{2p}/R^p$, and we used Lemma 2. The bound includes the bad-center and bad-estimation trials. Nothing is rejected.
+Here $`W^p1_{\{W\gt R\}}\le W^{2p}/R^p`$, and we used Lemma 2. The bound includes the bad-center and bad-estimation trials. Nothing is rejected.
 
 The query cost is five samples plus one bounded-error call (the projection is classical postprocessing). We have
 
@@ -276,7 +276,7 @@ At $p=2$, the interval for $\gamma$ would be empty if one used the global growth
   ```
 
   This uses $O((\sigma/\varepsilon)^2)$ queries.
-- If $d\lt (\sigma/\varepsilon)^2$, then every finer target $h_j\le h_0\le\varepsilon$ lies in the dimension-dependent branch. In this branch $F_2(d,\sigma/h_j)=\sqrt d\,\sigma/h_j$ grows by exactly $2^j$. Repeat the geometric construction with growth exponent $\kappa=1$ and any $1\lt \gamma\lt 2$. Both series now converge and give cost $\widetilde O(\sqrt d\,\sigma/\varepsilon)$.
+- If $d\lt (\sigma/\varepsilon)^2$, then every finer target $h_j\le h_0\le\varepsilon$ lies in the dimension-dependent branch. In this branch $`F_2(d,\sigma/h_j)=\sqrt d\,\sigma/h_j`$ grows by exactly $2^j$. Repeat the geometric construction with growth exponent $\kappa=1$ and any $1\lt \gamma\lt 2$. Both series now converge and give cost $`\widetilde O(\sqrt d\,\sigma/\varepsilon)`$.
 
 Together these cases cover $p=2$, including equality at the threshold, and finish the upper bound in Theorem 1.
 
