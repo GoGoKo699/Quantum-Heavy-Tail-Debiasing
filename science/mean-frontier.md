@@ -27,6 +27,8 @@ Exact unbiasedness is a statement about the mean of the represented finite-value
 
 The expected query claim permits a heavy tail in the query count; there is no worst-case runtime guarantee for the exact unbiased construction. Costs of implementing the supplied oracle, complete gate complexity, fault-tolerant resources, or total runtime for returning a $`d`$-dimensional vector are outside the claim. Every ordinary sample used in robust centering and in the bounded-variance fallback is charged. Constants can deteriorate as $`p`$ approaches either endpoint of the open interval; no asymptotic limit uniform in $`p`$ is asserted.
 
+The [vector variance theorem](vector-variance.md) strengthens the loss to mean square for p above 4/3. It uses the high-dimensional lower bound here by moment monotonicity.
+
 ## References
 
 1. B. Luo, C. Liu, J. Allcock, S. Zhang, and J. C. S. Lui, [Quantum Speedups for Stochastic Optimization with Heavy-Tailed Noise](https://arxiv.org/abs/2607.25492), arXiv:2607.25492 (2026). See Definition 2.2, Problems 3.1–3.2, Theorems 3.4, 3.7, 3.9–3.10, and Remark 3.11. Their unbiased multilevel construction is the methodological precursor.
