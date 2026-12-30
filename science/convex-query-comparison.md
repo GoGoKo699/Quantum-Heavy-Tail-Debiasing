@@ -62,16 +62,16 @@ The equality follows by conditioning on the past before each call: requesting ca
 
 ## Consequence and limits
 
-| Fixed noise exponent | Quantum expected-query upper (uniform in dimension, up to accuracy polylogarithms) | Classical worst-case expected queries |
+| Fixed noise exponent | Quantum worst case over dimensions | Classical worst-case expected queries |
 | --- | --- | --- |
 | $`1\lt p\le4/3`$ | $`\widetilde O(\epsilon^{-(3p-2)/[2(p-1)]})`$ | $`\Theta(\epsilon^{-p/(p-1)})`$ |
-| $`4/3\lt p\lt2`$ | $`\widetilde O(\epsilon^{-4/p})`$ | $`\Theta(\epsilon^{-p/(p-1)})`$ |
-| $`p=2`$ | $`O(\epsilon^{-2})`$ | $`\Theta(\epsilon^{-2})`$ |
+| $`4/3\lt p\lt2`$ | $`\Theta(\epsilon^{-2})`$ | $`\Theta(\epsilon^{-p/(p-1)})`$ |
+| $`p=2`$ | $`\Theta(\epsilon^{-2})`$ | $`\Theta(\epsilon^{-2})`$ |
 
-Subtracting the first quantum exponent from the classical exponent gives $`(2-p)/[2(p-1)]\gt0`$; subtracting the second gives $`(2-p)^2/[p(p-1)]\gt0`$. Thus each fixed $`p\lt2`$ admits a strict polynomial query improvement in all dimensions, including dimensions growing as accuracy increases. The two quantum expressions agree at $`p=4/3`$.
+Subtracting the first quantum exponent from the classical exponent gives $`(2-p)/[2(p-1)]\gt0`$; subtracting the second gives $`(2-p)/(p-1)\gt0`$. Thus each fixed $`p\lt2`$ admits a strict polynomial query improvement in all dimensions, including dimensions growing as accuracy increases. The first row uses the p-th error moment. The [quadratic rate](convex-quantum-upper.md#sharp-uniform-bound-above-43) requires only constant expected work per step above 4/3. Its constant can diverge as p decreases to 4/3.
 
 Luo et al. established the projected quantum stochastic gradient framework and descent inequality, together with a low-dimensional speedup using their earlier estimator. The change here is to provide a dimension-independent expected-query exactly unbiased mean estimator with the required centered moment bound. Neither the projected update nor the descent analysis is claimed as a new optimization algorithm.
 
-The comparison is between a coherent sampler/inverse and a classical sample oracle, not elapsed time or equal physical access costs. A matching quantum optimization lower bound is not established here. No gate count, output handling, projection costs, finite-precision implementation, oracle construction, physical runtime, or worst-case duration of the randomized estimator follows from this argument. Its exact conditional unbiasedness and moment guarantee assume ideal arithmetic. The classical lower bound does not apply if other information about the objective or its slope is provided separately.
+The comparison is between a coherent sampler/inverse and a classical sample oracle, not elapsed time or equal physical access costs. The affine sign argument gives a matching worst-dimension quantum bound for p above 4/3. The first row is an upper bound only. No gate count, output handling, projection costs, finite-precision implementation, oracle construction, physical runtime, or worst-case duration of the randomized estimator follows from this argument. Its exact conditional unbiasedness and moment guarantee assume ideal arithmetic. The classical lower bound does not apply if other information about the objective or its slope is provided separately.
 
 [Return to quantum query bound](convex-quantum-upper.md) · [Return to convex model and descent](convex-optimization.md) · [Return to repository README](../README.md)

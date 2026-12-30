@@ -34,17 +34,23 @@ Both expressions meet at $d=t^2$. At $p=2$ this is the familiar $`\min\{\sqrt d\
 
 The bounded-error rate was already reported by Senge in [LAIF, Section 10.31.3](https://arxiv.org/abs/2612.01141v1), with a [pinned detailed proof](https://github.com/ssenge/LAIF/blob/eed24c0d3138b37a92e6788444067fa6929f9f9c/laif/heavy-tailed-quantum-mean-estimation/README.md). The lower bounds and earlier multilevel debiasing method are due to [Luo et al.](https://arxiv.org/abs/2607.25492). Our contribution is the rate-preserving **unbiased** construction; the bounded-error theorem and lower bounds are inherited.
 
+### When can the output have a finite second moment?
+
+For **4/3 < p < 2** the [vector variance theorem](science/vector-variance.md) gives exact unbiasedness and mean-square error at most ε² in Oₚ(t²) expected calls. This rate is sharp over dimensions, with no logarithmic loss. In smaller dimensions the same page gives a separate bound matching the dimension-dependent powers above up to logarithms. At and below 4/3 the scalar obstruction already rules out any uniform finite expected budget for this stronger task.
+
+At p = 3/2 draw one dyadic radius B with probability 1/(2B) after robust centering. [Quantum Mean Variance Threshold](https://github.com/GoGoKo699/Quantum-Mean-Variance-Threshold) shows why a positive sine-clock reading can safely trigger a search. We use its value to weight a fresh conditional vector. This controls the full squared error without scanning a range or estimating each coordinate.
+
 ### Convex stochastic optimization
 
-For a bounded convex domain, bounded subgradients and unbiased heavy-tailed stochastic subgradients with a uniform centered moment bound, the construction yields the following expected-query bounds for expected objective gap $\epsilon$. Here $p$ and the diameter, gradient and moment scales are fixed; quantum bounds suppress accuracy polylogarithms.
+For a bounded convex domain, bounded subgradients and unbiased heavy-tailed stochastic subgradients with a uniform centered moment bound, the construction yields the following expected-query bounds for expected objective gap $\epsilon$. Here $p$ and the diameter, gradient and moment scales are fixed. Only the first row suppresses accuracy polylogarithms. The quantum lower bounds in the other rows take the worst case over dimensions.
 
-| Tail index | Quantum upper bound | Classical worst-case |
+| Tail index | Quantum worst case over dimensions | Classical worst-case |
 | --- | --- | --- |
 | $1\lt p\le4/3$ | $\widetilde O(\epsilon^{-(3p-2)/[2(p-1)]})$ | $\Theta(\epsilon^{-p/(p-1)})$ |
-| $4/3\lt p\lt2$ | $\widetilde O(\epsilon^{-4/p})$ | $\Theta(\epsilon^{-p/(p-1)})$ |
-| $p=2$ | $O(\epsilon^{-2})$ | $\Theta(\epsilon^{-2})$ |
+| $4/3\lt p\lt2$ | $\Theta(\epsilon^{-2})$ | $\Theta(\epsilon^{-p/(p-1)})$ |
+| $p=2$ | $\Theta(\epsilon^{-2})$ | $\Theta(\epsilon^{-2})$ |
 
-The quantum exponent is strictly smaller than the classical exponent for every fixed $p\lt2$, irrespective of dimension. The classical lower bound already holds for affine objectives with rare informative gradient samples. The quantum optimization rate is an upper bound, not a claim of optimality.
+The quantum upper-bound exponent is strictly smaller than the classical exponent for every fixed $p\lt2$, irrespective of dimension. The classical lower bound already holds for affine objectives with rare informative gradient samples. Above 4/3 one finite-variance gradient estimate per step suffices. An affine family with hidden signs gives a matching worst-dimension quantum lower bound.
 
 ## Read the research
 
@@ -62,12 +68,13 @@ The quantum exponent is strictly smaller than the classical exponent for every f
 Python 3 and its standard library are sufficient:
 
     python verification/check_unbiased_transfer.py
+    python verification/check_vector_variance.py
 
-The deterministic checks cover crossover and convergence exponents, finite robust-center and projection examples, exact telescoping toys (including residual bias from truncation), and rare-event classical lower-bound algebra. They are finite algebraic and synthetic checks, not simulations of the complete quantum algorithm or empirical demonstrations of asymptotic query cost.
+The deterministic checks cover crossover and convergence exponents, three-pilot vector shells, shared-center variance, finite projection examples, exact telescoping toys (including residual bias from truncation), and rare-event classical lower-bound algebra. They are finite algebraic and synthetic checks, not simulations of the complete quantum algorithm or empirical demonstrations of asymptotic query cost.
 
 ## Scope and open directions
 
-Exact unbiasedness is for the represented finite-valued sampling law. It assumes ideal arithmetic and random-level sampling with no fixed maximum level. Neither total gate complexity, physical oracle preparation cost, worst-case running time, vector processing cost, nor floating-point bias is bounded by the query theorem. A practical finite-resource estimator and a matching quantum lower bound for convex optimization remain separate questions.
+Exact unbiasedness is for the represented finite-valued sampling law. It assumes ideal arithmetic and random-level sampling with no fixed maximum level. Neither total gate complexity, physical oracle preparation cost, worst-case running time, vector processing cost, nor floating-point bias is bounded by the query theorem. A practical finite-resource estimator and the optimal dependence on dimension for convex optimization remain separate questions.
 
 ## Purpose and contact
 

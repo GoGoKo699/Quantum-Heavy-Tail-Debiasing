@@ -10,6 +10,7 @@
 - [Exact unbiased estimation](science/debiasing.md): theorem, robust center and projection lemmas.
 - [Randomized precision](science/randomized-level.md): tuned level distribution, exact telescoping, moment and query bounds.
 - [Frontier](science/mean-frontier.md): p=2 endpoint and lower-bound attribution.
+- [Vector variance](science/vector-variance.md) gives the exact second-moment threshold, one-shell estimator and separate small-dimension construction.
 - [Convex stochastic optimization](science/convex-optimization.md): model and projected descent.
 - [Quantum convex upper bound](science/convex-quantum-upper.md): all-dimensional expected-query scaling.
 - [Classical comparison](science/convex-query-comparison.md): adaptive rare-event lower bound and exponent comparison.
@@ -25,5 +26,5 @@
 - The all-regime bounded-error law and mean lower bounds are previous results; the added construction preserves that law under exact unbiasedness.
 - Random precision has no deterministic cap; expected cost is finite. A finite cutoff can introduce bias. The proof assumes ideal arithmetic and a represented finite-valued law.
 - Uniform dimension refers to oracle calls, not vector processing, output size, gates or elapsed time.
-- Quantum convex complexity is an upper bound, compared to matching classical upper/lower complexity in the stipulated access model. No strict p=2 high-dimensional improvement or optimal quantum convex rate is claimed.
+- For p above 4/3 the quadratic quantum optimization cost is sharp in the worst dimension. The claim for smaller p and at 4/3 is an upper bound. At p=2 the classical worst-case exponent also equals two.
 - Finite checks are not quantum-circuit simulations or proofs of asymptotics.

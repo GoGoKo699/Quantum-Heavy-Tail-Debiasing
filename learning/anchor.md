@@ -33,6 +33,10 @@ Suppose a scalar takes value 0 with probability 0.99 and 100 with probability 0.
 
 For an independent illustration of why unbiasedness is stronger than a typical-error guarantee, consider any estimator that returns the true scalar mean plus 0 on 99% of its runs and plus 100 on 1% of them. The estimator is very accurate on most runs, but its bias is 1; its p-th error moment is controlled by the rare large error, not the typical outcome. This example illustrates the logical distinction, not an assumption that the real estimator has a known bad-run error.
 
+## Using the same rotation twice
+
+In §§3.2–3.3 call the marked probability q. In Theorem 3.2.1 the good vector is unchanged by amplification. In the [one-shell construction](../science/vector-variance.md), a fresh amplified measurement therefore has the correct conditional vector law. Theorem 3.2.3 assumes q is positive. Our sine clock enforces that promise by returning zero with certainty at q = 0. The gap above its first reading controls the expected cost, even when q is tiny. The amplitude estimate in Theorem 3.3.1 alone would leave open whether the reported vector has exactly the right expectation.
+
 ## Steps beyond the anchor
 
 1. **Use an inherited multivariate bounded-error theorem.** The source teaches scalar bounded-variance estimation, not the heavy-tailed three-regime rate. [The input theorem](../science/bounded-error-input.md) records its later attribution and explains how moment-dependent shell masses, capped amplification, vector estimation and truncation yield that input.

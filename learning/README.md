@@ -125,15 +125,15 @@ In the source pointers, **Hamoudi** means the [verified 2021 doctoral thesis](an
 - **Dependencies and role:** M18–M22; controls the statistical effect of the correction.
 - **Connection and sources:** The correction's expected p-th power is weighted by selection probability raised to the power 1 minus p. [Randomized precision](../science/randomized-level.md).
 
-### M24 — Why does the variance endpoint require care?
+### M24 — What changes under squared loss?
 - **Understanding target:** Distinguish fixed p below 2, where the cost and moment exponents admit a strict overlap, from p = 2, where the high-dimensional ceiling can close that overlap.
 - **Dependencies and role:** M13, M22, M23; tests the boundary rather than extrapolating the proof.
-- **Connection and sources:** The endpoint uses an ordinary sample mean in the high-dimensional regime and the low-dimensional quantum rate for all finer precisions otherwise. [Endpoint and frontier](../science/mean-frontier.md).
+- **Connection and sources:** The endpoint uses an ordinary sample mean in the high-dimensional regime and the low-dimensional quantum rate for all finer precisions otherwise. [Endpoint and frontier](../science/mean-frontier.md). For 4/3 < p < 2 explain how the [positive trigger](../science/vector-variance.md) avoids paying for empty shells and why the second moment needs a robust center.
 
 ### M25 — What makes the unbiased rate sharp?
 - **Understanding target:** Combine the projected estimates and randomized correction with the endpoint branch and inherited lower bound; state how the resulting all-regime upper and lower bounds agree up to polylogarithms.
 - **Dependencies and role:** M14–M24; synthesizes the estimation result.
-- **Connection and sources:** The claim is in expected queries with the prescribed p-th error moment, not an exact gate count or runtime statement. [Endpoint and frontier](../science/mean-frontier.md), [scientific overview](../science/README.md).
+- **Connection and sources:** The claim is in expected queries with the prescribed p-th error moment, not an exact gate count or runtime statement. [Endpoint and frontier](../science/mean-frontier.md). Use moment monotonicity to transfer the lower bound to [squared loss](../science/vector-variance.md) and find where the low-dimensional level law has room to converge.
 
 ### M26 — Why does stochastic optimization ask for unbiased gradients?
 - **Understanding target:** Distinguish a chosen subgradient (the gradient when differentiable) from a noisy oracle vector with that conditional mean; explain why bias can introduce a systematic direction error.
@@ -148,14 +148,14 @@ In the source pointers, **Hamoudi** means the [verified 2021 doctoral thesis](an
 ### M28 — How are iteration count and estimation precision balanced?
 - **Understanding target:** Explain why solving each gradient estimation problem at the final objective precision can be wasteful; connect the required per-step p-th error to the final optimization accuracy.
 - **Dependencies and role:** M25–M27; joins local progress across iterations.
-- **Connection and sources:** The total query count multiplies the number of gradient updates by a uniform expected cost at the chosen inner precision. [Quantum upper bound](../science/convex-quantum-upper.md).
+- **Connection and sources:** The total query count multiplies the number of gradient updates by a uniform expected cost at the chosen inner precision. [Quantum query bound](../science/convex-quantum-upper.md). Above 4/3 show why a constant inner precision now suffices.
 
 ### M29 — What proves the strict fixed-tail quantum improvement?
 - **Understanding target:** Compare the two quantum exponents in the fixed-p regimes with the classical exponent p/(p-1), and explain why two opposite linear objectives with rarely nonzero samples force a classical algorithm to see the rare informative event.
 - **Dependencies and role:** M03, M13, M25, M28; interprets the upper bound against a defined classical-access comparator.
-- **Connection and sources:** The separation is dimension-independent in query complexity for fixed p below 2 and fixed problem scales; it is not a hardware or practical-runtime guarantee. [Classical comparison](../science/convex-query-comparison.md).
+- **Connection and sources:** The separation is dimension-independent in query complexity for fixed p below 2 and fixed problem scales; it is not a hardware or practical-runtime guarantee. [Classical comparison](../science/convex-query-comparison.md). Compare with the [hidden-sign argument](../science/convex-quantum-upper.md#why-the-worst-dimension-requires-quadratic-work) for the quantum lower bound in growing dimension.
 
 ### M30 — What is proved, inherited, and still limited?
 - **Understanding target:** Retell the full path from coherent heavy-tailed sampling to bounded-error input, robust projection, unbiased geometric correction, and projected convex optimization while distinguishing the inherited rates from the new transfer.
 - **Dependencies and role:** M01–M29; integrates the complete scientific story.
-- **Connection and sources:** Explain why unbounded random levels, ideal arithmetic, callable inverses, known moment scale, and expected-query accounting are load-bearing. Distinguish statistical and query guarantees from time, storage, finite-precision implementation, or a general optimization lower bound against quantum algorithms. [Scientific overview](../science/README.md), [bounded-error input](../science/bounded-error-input.md), [debiasing](../science/debiasing.md), [convex optimization](../science/convex-optimization.md).
+- **Connection and sources:** Explain why unbounded random levels, ideal arithmetic, callable inverses, known moment scale, and expected-query accounting are load-bearing. Distinguish statistical and query guarantees from time, storage, finite-precision implementation, or a claim of optimality at each fixed dimension. [Scientific overview](../science/README.md), [bounded-error input](../science/bounded-error-input.md), [debiasing](../science/debiasing.md), [convex optimization](../science/convex-optimization.md).

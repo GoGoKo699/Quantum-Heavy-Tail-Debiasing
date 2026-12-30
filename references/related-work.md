@@ -47,6 +47,14 @@ Importantly, the LAIF proof's scope remark excludes the unbiased task and the co
 
 Source inspection: Section 10.31.3 in the December preprint was available through a publicly indexed PDF and the detailed project text was retrieved at GitHub commit eed24c0d3138b37a92e6788444067fa6929f9f9c (README blob 7b6437d247d545ca9c5b3da824ad80f2f7afee70). The stable arXiv citation and source commit are supplied above; the proof text, rather than only the summary or its reported emulation tests, was inspected. LAIF describes the result as a claim accompanied by emulation; no independent human peer-review status is inferred.
 
+## The stronger loss and the conditional sample
+
+[Luo et al. v2](https://arxiv.org/html/2607.25492v2), Problem 3.2 and Theorem 3.10, also give the p-th error formulation and the lower bound used here. The previously recorded inspection of v1 above concerns the original theorem. For p below two an L² guarantee implies the Lᵖ guarantee by Jensen. The reverse inference fails.
+
+The [bounded sine estimator](https://github.com/GoGoKo699/Bounded-Unbiased-Amplitude-Estimation/blob/231feac78ac96e59fd95b4bb678fecea9652e6ab/science/variance-proof.md) supplies the law of the mass reading. The [positive-reading lemma and threshold](https://github.com/GoGoKo699/Quantum-Mean-Variance-Threshold/blob/f49ab59d1484eed9607ffcf239fcb082e891797e/science/positive-reading.md) combine its spectral gap with unknown-mass search. Senge already uses conditional vectors in a bounded-error construction. Here [one weighted shell](../science/vector-variance.md) handles every trial without a truncation radius or a cap on search. Robust centering controls the squared contribution of the random shell means. A separate change of projection radius and level law treats small dimensions.
+
+The resulting second moment permits the ordinary squared-distance proof for projected descent. The [affine sign lower bound](../science/convex-quantum-upper.md#why-the-worst-dimension-requires-quadratic-work) uses the standard degree growth of query amplitudes on Boolean inputs, as in [Beals et al., Lemma 4.1](https://arxiv.org/abs/quant-ph/9802049), followed by a bound on vector correlation.
+
 ## Inherited techniques
 
 - [Cornelissen, Hamoudi and Jerbi, *Near-Optimal Quantum Algorithms for Multivariate Mean Estimation*](https://arxiv.org/abs/2111.09787) (STOC 2022). The bounded-norm estimator in Theorem 3.3 and the multivariate bounded-covariance estimator in Theorem 3.4 supply the quantum subroutine used on truncated vectors. The paper already splits a distribution into norm bands and treats the bounded-variance quantum/classical crossover; neither of these ideas alone is new here. The [authors' full paper](https://yassine-hamoudi.github.io/files/publications/Mean.pdf) was inspected, especially Sections 3.1–3.3. Luo et al. explain applicability in the coherent sampling model in their Lemma 3.3 and Appendix A.1.
